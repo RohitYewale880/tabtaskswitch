@@ -1,0 +1,42 @@
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>TAB TASK USING SWITCH</h2>
+            <ul class="nav nav-pills mt-4">
+                <li class="nav-item"><a [ngClass]="{
+                    active:selectecskills.toLowerCase().includes('html')
+                }" 
+                (click)="onClick('html')"
+                href="javascript:;" class="nav-link">HTML</a></li>
+                <li class="nav-item"><a [ngClass]="{
+                    active:selectecskills.toLowerCase().includes('css')
+                }" 
+                (click)="onClick('css')"
+                href="javascript:;" class="nav-link">CSS</a></li>
+                <li class="nav-item"><a [ngClass]="{
+                    active:selectecskills.toLowerCase().includes('javascript')
+                }" 
+                (click)="onClick('javascript')"
+                href="javascript:;" class="nav-link">Javascript</a></li>
+                <li class="nav-item"><a [ngClass]="{
+                    active:selectecskills.toLowerCase().includes('angular')
+                }" 
+                (click)="onClick('angular')"
+                href="javascript:;" class="nav-link">Angular</a></li>
+            </ul>
+
+            <hr>
+
+            <ng-container [ngSwitch]="selectecskills">
+                <p *ngSwitchCase="'html'" class="alert alert-info"><strong>HTML</strong>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, atque laborum error cupiditate, exercitationem neque eos harum recusandae sint, officia natus? Architecto rem officiis enim dolorum commodi ipsa? Ad, eligendi.</p>
+
+                <p *ngSwitchCase="'css'" class="alert alert-info"><strong>CSS</strong>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, atque laborum error cupiditate, exercitationem neque eos harum recusandae sint, officia natus? Architecto rem officiis enim dolorum commodi ipsa? Ad, eligendi.</p>
+
+                <p *ngSwitchCase="'javascript'" class="alert alert-info"><strong>Javascript</strong>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, atque laborum error cupiditate, exercitationem neque eos harum recusandae sint, officia natus? Architecto rem officiis enim dolorum commodi ipsa? Ad, eligendi.</p>
+
+                <p *ngSwitchCase="'angular'" class="alert alert-info"><strong>Angular</strong>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, atque laborum error cupiditate, exercitationem neque eos harum recusandae sint, officia natus? Architecto rem officiis enim dolorum commodi ipsa? Ad, eligendi.</p>
+            </ng-container>
+        </div>
+    </div>
+</div>

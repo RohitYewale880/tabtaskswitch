@@ -1,0 +1,23 @@
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mt-4 mb-4">TAB TASK USING FOR AND SWITCH</h2>
+            <ul class="nav nav-pills">
+                <li class="nav-item" *ngFor="let tab of TabArr; trackBy: trackByfun">
+                    <a href="javascript:;" [ngClass]="{
+            active : selecteframework.toLowerCase().includes(tab.frameWorkName)
+        }" 
+        (click)="onClick(tab.frameWorkName)"
+        class="nav-link">{{tab.tabTitle}}</a>
+                </li>
+            </ul>
+
+            <ng-container *ngFor="let tab of TabArr; trackBy: trackByfun">
+                <div class="card" [ngSwitch]="selecteframework">
+                    <div class="card-body" *ngSwitchCase="tab.frameWorkName" [innerHTML]="tab.TabContent">
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

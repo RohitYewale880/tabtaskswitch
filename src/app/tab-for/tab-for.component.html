@@ -1,0 +1,30 @@
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>TAB FOR TASK</h2>
+            <ul class="nav nav-pills mt-4">
+                <li 
+                *ngFor="let tab of TabArr ; trackBy : trackbyfun"
+                class="nav-item">
+                    <a (click)="onClick(tab.frameWorkName)"
+                    [ngClass]="{
+                    active:selectecskills.toLowerCase().includes(tab.frameWorkName)
+                }"
+                href="javascript:;" class="nav-link">{{tab.tabTitle}}</a></li>
+            </ul>
+
+            <hr>
+
+            <div class="tab-content">
+                <ng-container *ngFor="let tab of TabArr; trackBy : trackbyfun">
+                    <div class="card" *ngIf="selectecskills.toLowerCase().includes(tab.frameWorkName)">
+                    <div class="card-body" [innerHTML]="tab.TabContent">
+                        
+                    </div>
+                </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
